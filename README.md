@@ -5,7 +5,7 @@
 &nbsp;
 <p align="center">Automatically loads the ElNino jailbreak chain and your elf payloads.<br>Caches and launches <a href="https://github.com/BreadJS/elnino">ElNino</a> offline, on PS5 firmware <b>14.00&ndash;14.42</b>.</p>
 
-> **PS5 14.40 fix:** This fork (tuffuserofpython/elnino-autoloader) adds the working PS5 **14.40** support on top of upstream. The SDK v0.50 CRT firmware switch was patched to accept 14.23/14.40/14.42 (tools/patch_crt_firmware.py, called from the Makefile), and the installer origin moved from 127.0.0.1:18181 to 127.0.0.1:18182 so a stale AppCache on the old port cannot serve the old 14.00-14.23 installer page. The release contains only the fixed 14.40 installer ELF.
+> **PS5 14.40 fix:** This fork (tuffuserofpython/elnino-autoloader) adds the working PS5 **14.40** support on top of upstream. The SDK v0.50 CRT firmware switch was patched to accept 14.23/14.40/14.42 (tools/patch_crt_firmware.py, called from the Makefile), the three embedded ELFs inside ElNino's `elfldr.elf` were patched the same way, and the installer origin moved from 127.0.0.1:18181 to 127.0.0.1:18182 so a stale AppCache on the old port cannot serve the old 14.00-14.23 installer page. ElNino's `elfldr.elf` keeps its browser-POST `/__wkal_handoff` endpoint, and the bundled Payload Manager (`third_party/elnino/payloads/pldmgr_v0.6.6.elf`) is handed off automatically after a successful jailbreak. The release contains only the fixed 14.40 installer ELF.
 <p align="center"><i>Forked from <a href="https://github.com/itsPLK/ps5-webkit-autoloader">itsPLK/ps5-webkit-autoloader</a>, which also supports the older Wobkot exploit chain on firmware 3.00&ndash;13.60. This fork dropped that entirely to focus on ElNino only.</i></p>
 
 <p align="center">

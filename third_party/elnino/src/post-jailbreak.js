@@ -2,7 +2,7 @@
 // the browser-compatible HTTP endpoint on the patched elfldr instead of native
 // socket syscalls, so the automatic handoff does not perform another native
 // bootstrap or disturb the completed jailbreak.
-const PLDMGR_ELF = '/elnino/payloads/pldmgr-ng_v0.7.8.elf';
+const PLDMGR_ELF = 'payloads/pldmgr_v0.6.6.elf';
 const ELFLDR_RETRIES = 50;
 const ELFLDR_RETRY_MS = 200;
 const ELFLDR_START_DELAY_MS = 500;

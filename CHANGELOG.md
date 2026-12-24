@@ -7,6 +7,8 @@ All notable changes to this project will be documented in this file.
 ### Fixed
 * PS5 14.40: patched the SDK v0.50 CRT firmware switch (`tools/patch_crt_firmware.py`, wired into `Makefile`) so installer ELFs no longer die before `main()` on 14.23/14.40/14.42.
 * PS5 14.40: moved the installer origin from `127.0.0.1:18181` to `127.0.0.1:18182` (`include/wkali.h`, `assets/param.json.template`, `src/http_server.c`) so an existing old-port AppCache cannot intercept navigation and serve the stale 14.00-14.23 page.
+* PS5 14.40: patched the three embedded ELFs in ElNino's `third_party/elnino/elfldr.elf` (outer loader, bootstrap and socksrv) for the same 14.40/14.42 CRT switch. That elfldr also carries the browser-POST `/__wkal_handoff` endpoint, so the post-jailbreak Payload Manager handoff no longer fails with `elfldr handoff failed`.
+* Payload Manager handoff now loads the bundled official `payloads/pldmgr_v0.6.6.elf` (`third_party/elnino/payloads/pldmgr_v0.6.6.elf`) instead of a missing `pldmgr-ng_v0.7.8.elf`.
 
 ### Changed
 * Unsupported-firmware messaging on the installer and homescreen-pointer pages
