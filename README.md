@@ -4,6 +4,8 @@
 <h1 align="center">ElNino Autoloader</h1>
 &nbsp;
 <p align="center">Automatically loads the ElNino jailbreak chain and your elf payloads.<br>Caches and launches <a href="https://github.com/BreadJS/elnino">ElNino</a> offline, on PS5 firmware <b>14.00&ndash;14.42</b>.</p>
+
+> **PS5 14.40 fix:** This fork (	uffuserofpython/elnino-autoloader) adds the working PS5 **14.40** support on top of upstream. The SDK v0.50 CRT firmware switch was patched to accept 14.23/14.40/14.42 (	ools/patch_crt_firmware.py, called from the Makefile), and the installer origin moved from 127.0.0.1:18181 to 127.0.0.1:18182 so a stale AppCache on the old port cannot serve the old 14.00-14.23 installer page. The release contains only the fixed 14.40 installer ELF.
 <p align="center"><i>Forked from <a href="https://github.com/itsPLK/ps5-webkit-autoloader">itsPLK/ps5-webkit-autoloader</a>, which also supports the older Wobkot exploit chain on firmware 3.00&ndash;13.60. This fork dropped that entirely to focus on ElNino only.</i></p>
 
 <p align="center">
@@ -29,7 +31,7 @@ This autoloader does it differently:
 This project only caches and launches ElNino; it does not include its own jailbreak chain. You need `elfldr` running at least once before you can load the installer ELF.
 
 1. Jailbreak once with [ElNino](https://github.com/BreadJS/elnino) the normal way (point your PS5's DNS at `45.56.67.85` and open the browser), until Payload Manager or `elfldr` is reachable.
-2. Download `elnino-autoloader-installer_vX.Y.Z.elf` from this fork's [Releases](https://github.com/amrly02/elnino-autoloader/releases) page.
+2. Download `elnino-autoloader-installer_vX.Y.Z.elf` from this fork's [Releases](https://github.com/tuffuserofpython/elnino-autoloader/releases) page.
 3. Send it to your PS5 with `elfldr`, or launch it from Payload Manager.
 4. The installer opens the browser to cache ElNino and Payload Manager offline, creates the **ElNino Autoloader** app on the homescreen, and exits.
 5. **Reboot once**, then launch **ElNino Autoloader** from the homescreen. From then on it starts the jailbreak offline, with no DNS trick needed.

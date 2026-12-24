@@ -74,7 +74,7 @@ script on `workflow_dispatch`.
 
 ## Offline installation
 
-The installer serves on `127.0.0.1:18181` only. On supported firmware
+The installer serves on `127.0.0.1:18182` only. On supported firmware
 (14.00-14.42), caching begins immediately without manual selection prompts.
 The page displays AppCache download progress and calls `/install` once caching
 completes (`cached`, `noupdate`, or `updateready`). The installer validates the

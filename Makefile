@@ -94,6 +94,7 @@ registry: version build-patched-elfldr $(INSTALLER_LOGO)
 $(ELF): registry icons $(SRCS) $(wildcard include/*.h) $(INSTALLER_COMMON_HEADERS)
 	$(CC) $(CFLAGS) $(LDFLAGS) -o $@ $(SRCS) include/file_registry.c $(LIBS)
 	$(STRIP) $@
+	$(PYTHON) tools/patch_crt_firmware.py $@
 
 dev: registry
 	$(PYTHON) -m http.server 8123 --bind 127.0.0.1 --directory $(STAGE)

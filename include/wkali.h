@@ -11,7 +11,7 @@
 
 /* Network Settings — arbitrary port, chosen to avoid colliding with other
  * homebrew HTTP servers (must match the deeplink in assets/param.json.template) */
-#define WKALI_PORT 18181
+#define WKALI_PORT 18182
 
 /* Title ID of the installed homescreen app ("ElNino Autoloader") */
 #define WKAL_TITLE_ID "WKAL00001"

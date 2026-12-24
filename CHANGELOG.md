@@ -4,6 +4,10 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+### Fixed
+* PS5 14.40: patched the SDK v0.50 CRT firmware switch (`tools/patch_crt_firmware.py`, wired into `Makefile`) so installer ELFs no longer die before `main()` on 14.23/14.40/14.42.
+* PS5 14.40: moved the installer origin from `127.0.0.1:18181` to `127.0.0.1:18182` (`include/wkali.h`, `assets/param.json.template`, `src/http_server.c`) so an existing old-port AppCache cannot intercept navigation and serve the stale 14.00-14.23 page.
+
 ### Changed
 * Unsupported-firmware messaging on the installer and homescreen-pointer pages
   now uses [ElNino](https://github.com/BreadJS/elnino) for firmware 14.00-14.40.
